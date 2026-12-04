@@ -134,6 +134,13 @@ validate against production. That is the design. Do not "fix" it.
   depending on a new path, add it to `SERVER_INPUTS`**, or CI will accept a server that
   is really stale. The comparison needs full history, which is why CI's checkout has
   `fetch-depth: 0`. Do not "fix" this by removing it.
+- **Vercel removes old preview deployments.** After about a month with no push to
+  `develop` (the last build was 2026-11-01), both `develop` deployments were removed and
+  their aliases returned **`410 GONE`** (2026-12-03). The keep-alive's dev ping failed,
+  and the dev Supabase project paused. **An empty commit does not bring them back**: both
+  projects skip it as "Skipped - Not affected". Push a change under a root path such as
+  `docs/` (it counts as affecting both projects), or create a `develop` deployment by
+  hand in each project. Then unpause the dev project in Supabase if it paused.
 - **Preview Deployment Protection is off on both projects and must stay off.**
   Re-enabling it returns `302` to `vercel.com/sso-api` for every caller without a
   browser session, which kills the CI smoke suite, the keep-alive workflow, and every
